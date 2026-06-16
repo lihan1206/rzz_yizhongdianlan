@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一种电缆剥线装置控制系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <login-page v-if="!loading && !user"></login-page>
+
+        <div v-else-if="!loading && user" class="app-layout">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>一种电缆剥线装置控制系统</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-item" :class="{ active: currentPage === 'dashboard' }" @click="navigate('dashboard')">
+                        <icon-dashboard></icon-dashboard>
+                        <span>系统概览</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'params' }" @click="navigate('params')">
+                        <icon-params></icon-params>
+                        <span>参数配置</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'control' }" @click="navigate('control')">
+                        <icon-control></icon-control>
+                        <span>控制操作</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'records' }" @click="navigate('records')">
+                        <icon-records></icon-records>
+                        <span>任务记录</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'device' }" @click="navigate('device')">
+                        <icon-device></icon-device>
+                        <span>设备状态</span>
+                    </div>
+                    <div class="nav-item" v-if="user.role === 'admin'" :class="{ active: currentPage === 'users' }" @click="navigate('users')">
+                        <icon-users></icon-users>
+                        <span>用户管理</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'statistics' }" @click="navigate('statistics')">
+                        <icon-statistics></icon-statistics>
+                        <span>数据统计</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'alarms' }" @click="navigate('alarms')">
+                        <icon-alarm></icon-alarm>
+                        <span>报警日志</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'maintenance' }" @click="navigate('maintenance')">
+                        <icon-maintenance></icon-maintenance>
+                        <span>维护记录</span>
+                    </div>
+                    <div class="nav-item" v-if="user.role === 'admin'" :class="{ active: currentPage === 'settings' }" @click="navigate('settings')">
+                        <icon-settings></icon-settings>
+                        <span>系统设置</span>
+                    </div>
+                    <div class="nav-item" :class="{ active: currentPage === 'logs' }" @click="navigate('logs')">
+                        <icon-log></icon-log>
+                        <span>设置日志</span>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
+                        <div class="user-detail">
+                            <div class="name">{{ user.username }}</div>
+                            <div class="role">{{ user.role === 'admin' ? '管理员' : '操作员' }}</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" style="width:100%" @click="logout">
+                        <icon-logout style="width:14px;height:14px"></icon-logout>
+                        退出登录
+                    </button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <dashboard-page v-if="currentPage === 'dashboard'" @toast="showToast" @confirm="showConfirm"></dashboard-page>
+                <params-page v-if="currentPage === 'params'" @toast="showToast" @confirm="showConfirm"></params-page>
+                <control-page v-if="currentPage === 'control'" @toast="showToast" @confirm="showConfirm"></control-page>
+                <records-page v-if="currentPage === 'records'" @toast="showToast" @confirm="showConfirm"></records-page>
+                <device-page v-if="currentPage === 'device'" @toast="showToast" @confirm="showConfirm"></device-page>
+                <users-page v-if="currentPage === 'users'" @toast="showToast" @confirm="showConfirm"></users-page>
+                <statistics-page v-if="currentPage === 'statistics'" @toast="showToast" @confirm="showConfirm"></statistics-page>
+                <alarms-page v-if="currentPage === 'alarms'" @toast="showToast" @confirm="showConfirm"></alarms-page>
+                <maintenance-page v-if="currentPage === 'maintenance'" @toast="showToast" @confirm="showConfirm"></maintenance-page>
+                <settings-page v-if="currentPage === 'settings'" @toast="showToast" @confirm="showConfirm"></settings-page>
+                <logs-page v-if="currentPage === 'logs'" @toast="showToast" @confirm="showConfirm"></logs-page>
+            </main>
+        </div>
+
+        <div class="toast" v-if="toast" :class="toast.type">{{ toast.msg }}</div>
+
+        <div class="modal-overlay" v-if="confirmModal" @click.self="closeConfirm">
+            <div class="modal">
+                <h3>操作确认</h3>
+                <div class="confirm-content" v-html="confirmModal.content"></div>
+                <div class="modal-actions">
+                    <button class="btn btn-outline" @click="closeConfirm">取消</button>
+                    <button class="btn btn-primary" @click="handleConfirm">确认</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3.4.21/dist/vue.global.prod.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

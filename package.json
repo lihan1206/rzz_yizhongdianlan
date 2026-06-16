@@ -1,0 +1,16 @@
+{
+  "name": "cable-stripping-control-system",
+  "version": "1.0.0",
+  "description": "一种电缆剥线装置控制系统",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node server/app.js"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "docx": "^8.5.0",
+    "express": "^4.21.0",
+    "sql.js": "^1.11.0"
+  }
+}
